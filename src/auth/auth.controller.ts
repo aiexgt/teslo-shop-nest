@@ -16,6 +16,7 @@ import * as http from 'http';
 import { UserRoleGuard } from './guards/user-role/user-role.guard';
 import { RoleProtected } from './decorators/role-protected.decorator';
 import { ValidRoles } from './interfaces';
+import { ApiTags } from '@nestjs/swagger';
 
 @Controller('auth')
 export class AuthController {
@@ -31,6 +32,7 @@ export class AuthController {
     return this.authService.login(loginUserDto);
   }
 
+  @ApiTags('Auth')
   @Get('check-auth-status')
   @Auth()
   checkAuthStatus(@GetUser() user: User) {
